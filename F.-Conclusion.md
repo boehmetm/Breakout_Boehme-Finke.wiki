@@ -1,1 +1,5 @@
-a
+For our Breakout project, we started by just getting the VGA to work. Once that was set up, we made a simple box on the screen, then added a ball and paddle that could move. After that, we worked on collision detection so the ball would bounce off the paddle correctly. Then we added bricks that the ball could hit and disappear, and finally we added the unique angles on the paddle so the ball would bounce differently depending on where it hit.
+
+The game works as expected—you can control the paddle, bounce the ball, and clear all the bricks to win. With more time, we’d like to add more levels, power-ups, or new brick layouts to make it even more fun.
+
+Overall, this project showed us how to use Verilog to make a playable game, combining graphics, movement, and interaction, and it gave us a good foundation for adding more features in the future.
