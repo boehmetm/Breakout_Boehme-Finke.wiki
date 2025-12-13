@@ -1,3 +1,6 @@
+# Game Play Video
+[FULL GAME PLAY VIDEO](https://www.youtube.com/shorts/VTB89lvHXhA)
+
 # Play Again Screen
 <img width="300" height="300" alt="PLAY AGAIN?" src="https://github.com/user-attachments/assets/91ddaaa3-4c83-4401-a373-3b38ea8df52f" />
 
