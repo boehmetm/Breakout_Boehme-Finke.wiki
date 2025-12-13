@@ -1,7 +1,10 @@
 ## Points System
 
-##Power Ups
+
+## Power Ups
+
 
 ## Blocks Regenerate
+
 
 ## Pause Screen
