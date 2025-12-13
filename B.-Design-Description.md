@@ -9,7 +9,13 @@
 # vga_driver_memory.v
 ### Ball
 
+***
+
+
 ### Blocks
+
+***
+
 This section describes how blocks are implemented in the project. It explains how blocks are generated, how they are rendered with correct colors, how collisions with the ball are detected, and how blocks are removed from the display after collisions occur.
 
 Each block in the game is represented logically using stored parameters. The data associated with each block includes:
@@ -31,6 +37,9 @@ Once a block is deactivated, it remains inactive until a system reset or a new g
 
 
 ### Paddle
+
+***
+
 This section explains the design and operation of the paddle in the project. It describes how the paddle is defined, how it moves in response to user input, how it is rendered on the screen, how boundary limits are enforced, and how it interacts with the ball during gameplay.
 
 The paddle is implemented as a logical object defined by a small set of stored parameters:
