@@ -7,7 +7,7 @@
 * Key 3: This button moves the paddle to the left during gameplay
 
 # vga_driver_memory.v
-#### Ball
+### Ball
 ### Blocks
 ### Paddle
 
