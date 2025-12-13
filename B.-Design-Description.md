@@ -10,6 +10,51 @@
 ### Ball
 
 ***
+This section describes the design and behavior of the ball in a the project. It explains how the ball is initialized, how it moves across the screen, how collisions are detected, how its direction changes upon impact, and how it is rendered during gameplay.
+
+The ball is represented as a logical object defined by the following parameters:
+* Horizontal position (x-coordinate)
+* Vertical position (y-coordinate)
+* Ball size (radius or width/height)
+* Horizontal velocity
+* Vertical velocity
+* Color value (RGB)
+These parameters are stored in registers and updated during the game logic cycle.
+
+At system reset or game start, the ball is placed at a predefined location, the center of the screen. Initial velocity values are assigned so that the ball begins moving immediately when gameplay starts.
+The direction and speed of the ball remain consistent unless modified by collision events.
+
+Ball movement is updated at a fixed game update rate rather than at the VGA pixel clock. During each update cycle:
+* The horizontal position is updated by adding the horizontal velocity
+* The vertical position is updated by adding the vertical velocity
+This ensures smooth and predictable motion across the screen.
+
+To keep the ball within the visible display area, boundary checks are performed after each position update.
+The following conditions are enforced:
+* Collision with the left or right screen edge reverses the horizontal velocity
+* Collision with the top screen edge reverses the vertical velocity
+The bottom screen edge is typically handled differently, where this triggers the game over screen. 
+
+Collision detection between the ball and paddle is performed by comparing their rectangular bounding regions.
+A collision is detected when:
+* The ball’s horizontal range overlaps the paddle’s horizontal range
+* The ball’s vertical range overlaps the paddle’s vertical range
+When a collision occurs, the ball’s vertical velocity is reversed so that the ball moves upward. The ball’s position may also be adjusted slightly to prevent repeated collisions in consecutive cycles.
+
+The ball is also checked for collisions with each active block in the game.
+For each block:
+* The ball’s bounding region is compared against the block’s bounding region
+* Only blocks with an active status are considered
+When a collision is detected:
+* The block is deactivated
+* The ball’s vertical direction is reversed
+* Optional score updates may occur
+
+During VGA rendering, the ball is drawn by checking whether the current pixel lies within the ball’s defined region.
+If the pixel is within the ball’s area:
+* The VGA color outputs are driven using the ball’s color values
+* The ball is rendered with priority over blocks and the paddle to ensure visibility
+If the pixel does not fall within the ball’s region, rendering logic proceeds to other objects or the background.
 
 
 ### Blocks
