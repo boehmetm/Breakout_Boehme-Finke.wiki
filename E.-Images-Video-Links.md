@@ -4,7 +4,7 @@
 ## Start Screen
 <img width="300" height="300" alt="START" src="https://github.com/user-attachments/assets/0098f483-227a-4df9-92fa-0d421600906f" />
 
-##Win Screen
+## Win Screen
 <img width="300" height="300" alt="YOU WIN" src="https://github.com/user-attachments/assets/f4020f51-d078-4487-821f-c3538c038199" />
 
 
