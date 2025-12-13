@@ -1,1 +1,1 @@
-VGA driver (Peter Jaimeson)
+The VGA driver used was adapted by Peter Jamieson for DE2-115 from: 640x480 from [https://projectf.io/posts/fpga-graphics/](https://projectf.io/posts/fpga-graphics/)
