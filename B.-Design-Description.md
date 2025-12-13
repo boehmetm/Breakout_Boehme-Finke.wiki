@@ -132,9 +132,15 @@ The horizontal velocity of the ball is modified based on the point of contact al
 
 ### Frame
 
+***
+
+
 # title.v
 
+
 # start_screen.v
+This file takes the letters from the title.v file
+
 
 # game_end_screen.v
 
