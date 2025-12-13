@@ -131,7 +131,13 @@ The horizontal velocity of the ball is modified based on the point of contact al
 
 
 ### Frame
+This section explains how the frame is rendered and displayed using the VGA in the Verilog. It describes how the frame is not only a visible boundary but also a physical constraint for the gameplay. The frame defines the playable area for the game and ensures consistent interaction between rendering and game physics. 
 
+The frame is defined using compile-time parameters that specify its width, height, and border thickness. These parameters create a rectangular playfield with a visible border of a fixed thickness. To ensure the frame appears within the visible VGA region, the design defines minimum and maximum active pixel coordinates. Using these limits, the top-left corner of the frame is computed so that the frame is centered within the active display region. At reset, these values are loaded into registers, which ensures the position is fixed and stable during gameplay. 
+
+During rendering, each pixel's coordinates are compared against the frame boundaries, and only pixels inside this rectangle are considered part of the game area. The frame border is drawn by identifying pixels that lie within the border thickness along the edges of the rectangle, and these pixels are then assigned the frame color. All other pixels inside the frame are reserved for gameplay elements such as the ball, paddle, and blocks.
+
+To prevent the ball from overlapping the frame border, inner boundary limits are calculated by offsetting the frame edges by both the border thickness and the ball radius. These limits define the maximum and minimum positions allowed for the center of the ball. The ball’s direction is reversed when it reaches the inner boundaries, which ensures the ball bounces cleaning off the top, left, and right edges. The bottom edge of the frame acts as a game over state, so when the ball crosses this boundary, the game transitions to the lose screen. 
 ***
 
 
