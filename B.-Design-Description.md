@@ -7,6 +7,20 @@
 * Key 3: This button moves the paddle to the left during gameplay
 
 # vga_driver_memory.v
+### Pause
+This section describes the implementation of the pause function in the Verilog. The pause switch allows the user to stop gameplay without resetting the game state. When paused, all the physics of the frame are frozen, while the current screen remains visible and unchanged.
+
+The pause feature is controlled by a physical switch on the board. When the switch is low, the game runs normally, when the switch high, the game is paused.
+
+All the game physics are synchronized to the VGA using frame tick logic, meaning the game state updates only occur on frame_tick, ensuring one update per video frame. Inside the frame update block, the pause logic conditionally disables the movement updates. When switch one is high, the paddle position will not update, the ball position and velocity will not update, and the block states remain unchanged. 
+
+When the game is not paused, paddle movement is controlled by the push buttons. When paused, the paddle update logic is skipped entirely. The paddle remains stationary, preserving its last position. 
+
+Under normal conditions, the ball position is updated each frame. Wall collisions and boundary checks are also processed during this time. When paused, the ball position or velocity registers are not modified, and no collision detection or response occurs. As a result, the ball appears frozen in place. 
+
+The pause switch does not affect rendering. The VGA logic continues to draw the frame, paddle, ball, and the blocks in their current state. Since all the positions are held constant, the display appears frozen, which indicates that the game is paused. 
+
+
 ### Ball
 
 ***
