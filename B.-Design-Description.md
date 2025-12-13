@@ -1,4 +1,4 @@
-# Controls
+### Controls
 * SW 0: When flipped up, the screen turns on, displaying the game, beginning with it showing the start screen. 
 * SW 1: While the game is running, flipping this switch pauses all movement on the screen. The ball and paddle do not move. 
 * Key 0: When pressed during gameplay or at any point, the game resets and displays the start screen.
