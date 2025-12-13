@@ -136,14 +136,47 @@ The horizontal velocity of the ball is modified based on the point of contact al
 
 
 # title.v
+The title module is responsible for generating the pixel data used to display text and symbols on the screen. It stores small monochrome character bitmaps that are used for on-screen messages such as titles, labels, numbers, and status information throughout the game.
 
+The module contains a font lookup table that holds an 8×8 pixel bitmap for each supported ASCII character. Each character is stored as eight 8-bit rows, where each bit represents whether a pixel in that row should be on or off. These bit patterns are manually defined in the initialization block, allowing full control over how each character and symbol appears on the VGA display.
+
+During operation, the ascii input selects which character is being drawn, while the row input selects which row of that character’s bitmap is currently needed. On each clock cycle, the module outputs the corresponding 8-bit pixel row through the pixels signal. Other parts of the design use this output to determine which pixels should be lit on the screen.
+
+Overall, this module acts as a compact font storage and lookup system, allowing the game to render readable text without requiring complex graphics logic or large image resources.
 
 # start_screen.v
-This file takes the letters from the title.v file
+<img width="300" height="300" alt="START" src="https://github.com/user-attachments/assets/0098f483-227a-4df9-92fa-0d421600906f" />
+
+The start_screen module is responsible for drawing the game’s start screen graphics and text to the VGA display. It determines the color of each pixel based on the current screen coordinates and whether the start screen should be visible. When enabled, the module displays a centered “BREAKOUT” title along with several lines of control instructions for the player.
+
+This module uses fixed screen positions and scaling parameters to place and size text elements consistently on a 640×480 display. The large title text is drawn using scaled character bitmaps, while the instruction lines are rendered at normal size. Character pixel data is retrieved from the title font module, which provides the bitmap rows for each ASCII character.
+
+For each pixel, the module checks whether the current (x, y) position falls within the bounds of any text element and whether the corresponding font bit is set. If so, it outputs the foreground color; otherwise, it displays the background color. By handling all layout and rendering logic internally, this module cleanly encapsulates the visual design of the start screen and keeps screen-specific drawing separate from the rest of the game logic.
 
 
 # game_end_screen.v
+<img width="300" height="300" alt="PLAY AGAIN?" src="https://github.com/user-attachments/assets/91ddaaa3-4c83-4401-a373-3b38ea8df52f" />
+
+The game_end_screen module controls the visual output of the game’s end screen on the VGA display. When enabled, it renders a centered message prompting the player to restart the game, along with a short instruction indicating which key to press to play again. The module determines the color of each pixel based on the current screen coordinates and whether the end screen should be shown.
+
+This module uses predefined screen dimensions and layout parameters to center text elements on a 640×480 display. The main “PLAY AGAIN?” title is drawn using scaled character bitmaps to make it stand out, while the restart instruction is rendered at normal size below the title. Character pixel data is obtained from the shared title font module, which outputs an 8-bit bitmap row for a given ASCII character and row index.
+
+For each pixel, the module calculates which character and which row of that character should be displayed based on the current (x, y) position. If the corresponding font bit is set, the foreground color is output; otherwise, the background color is used. By handling all positioning, scaling, and pixel-level drawing internally, this module cleanly encapsulates the logic needed to display the game’s end screen and keeps user-interface rendering separate from the main game logic.
 
 # win_screen.v
+<img width="300" height="300" alt="YOU WIN" src="https://github.com/user-attachments/assets/f4020f51-d078-4487-821f-c3538c038199" />
+
+The win_screen module controls the VGA output shown when the player successfully completes the game. When enabled, it displays a centered “YOU WIN!” message along with a large smiley graphic to visually reinforce the win state. The module determines the color of each pixel based on the current screen coordinates and whether the win screen should be active.
+
+The design uses a fixed 640×480 VGA resolution and calculates positions so that all elements are centered on the screen. The “YOU WIN!” text is drawn using scaled character bitmaps obtained from the shared title font module, allowing the text to appear larger and more prominent. Each letter is rendered individually by checking the corresponding bit in the font row for the current pixel location.
+
+Below the text, the module renders a simple 8×8 smiley face that is manually defined as a bitmap and scaled up to make it clearly visible. The smiley is drawn using the same pixel-by-pixel approach as the text, ensuring consistent rendering behavior.
+
+Overall, this module encapsulates all logic required to display the game’s win screen, combining text and simple graphics while keeping the rendering separate from the core game logic.
 
 # vga_driver.v
+The vga_driver module generates the timing signals required to drive a 640×480 VGA display. It keeps track of the current pixel location using horizontal and vertical counters and controls when pixels are drawn versus when the screen is blanked. Accurate timing is essential, since any errors in synchronization can cause display issues.
+
+The design follows standard VGA timing adapted for use on the DE1-SoC board. The module divides the input clock to create a VGA clock and advances the pixel counters at the correct rate. It generates the horizontal and vertical synchronization signals as well as control signals that define the visible drawing region.
+
+Outputs such as active_pixels, VGA_BLANK_N, and the current pixel coordinates (xPixel and yPixel) are used by other modules to determine when and where to draw graphics. By handling all VGA timing internally, this module allows the rest of the project to focus on game logic and rendering rather than display control.
