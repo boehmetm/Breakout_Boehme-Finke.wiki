@@ -1,5 +1,6 @@
 # Game Play Video
 [Full Game Demo](https://youtube.com/shorts/VTB89lvHXhA?feature=share)
+
 This video shows a full game run-through of all features of the game. The player sees the start screen, presses the key to start the game, and then controls the paddle using the keys. After winning the game, the win screen appears, followed by the play-again screen. The player selects to play again and starts the game by pressing the key. Just before they lose, the player flips the pause switch, which holds up the game until it is switched back down, at which point the ball continues downward, the player dies, and the lose screen appears.
 
 # Play Again Screen
