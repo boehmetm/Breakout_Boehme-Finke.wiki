@@ -145,7 +145,7 @@ During operation, the ascii input selects which character is being drawn, while 
 Overall, this module acts as a compact font storage and lookup system, allowing the game to render readable text without requiring complex graphics logic or large image resources.
 
 # start_screen.v
-<img width="300" height="300" alt="START" src="https://github.com/user-attachments/assets/0098f483-227a-4df9-92fa-0d421600906f" />
+<img width="300" height="300" alt="START" src="https://github.com/user-attachments/assets/0098f483-227a-4df9-92fa-0d421600906f" /> (Image description can be found on 'E. Images and Video' tab)
 
 The start_screen module is responsible for drawing the game’s start screen graphics and text to the VGA display. It determines the color of each pixel based on the current screen coordinates and whether the start screen should be visible. When enabled, the module displays a centered “BREAKOUT” title along with several lines of control instructions for the player.
 
@@ -155,7 +155,7 @@ For each pixel, the module checks whether the current (x, y) position falls with
 
 
 # game_end_screen.v
-<img width="300" height="300" alt="PLAY AGAIN?" src="https://github.com/user-attachments/assets/91ddaaa3-4c83-4401-a373-3b38ea8df52f" />
+<img width="300" height="300" alt="PLAY AGAIN?" src="https://github.com/user-attachments/assets/91ddaaa3-4c83-4401-a373-3b38ea8df52f" />(Image description can be found on 'E. Images and Video' tab)
 
 The game_end_screen module controls the visual output of the game’s end screen on the VGA display. When enabled, it renders a centered message prompting the player to restart the game, along with a short instruction indicating which key to press to play again. The module determines the color of each pixel based on the current screen coordinates and whether the end screen should be shown.
 
@@ -164,7 +164,7 @@ This module uses predefined screen dimensions and layout parameters to center te
 For each pixel, the module calculates which character and which row of that character should be displayed based on the current (x, y) position. If the corresponding font bit is set, the foreground color is output; otherwise, the background color is used. By handling all positioning, scaling, and pixel-level drawing internally, this module cleanly encapsulates the logic needed to display the game’s end screen and keeps user-interface rendering separate from the main game logic.
 
 # win_screen.v
-<img width="300" height="300" alt="YOU WIN" src="https://github.com/user-attachments/assets/f4020f51-d078-4487-821f-c3538c038199" />
+<img width="300" height="300" alt="YOU WIN" src="https://github.com/user-attachments/assets/f4020f51-d078-4487-821f-c3538c038199" /> (Image description can be found on 'E. Images and Video' tab)
 
 The win_screen module controls the VGA output shown when the player successfully completes the game. When enabled, it displays a centered “YOU WIN!” message along with a large smiley graphic to visually reinforce the win state. The module determines the color of each pixel based on the current screen coordinates and whether the win screen should be active.
 
