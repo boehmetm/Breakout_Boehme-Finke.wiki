@@ -3,6 +3,11 @@
 
 This video shows a full game run-through of all features of the game. The player sees the start screen, presses the key to start the game, and then controls the paddle using the keys. After winning the game, the win screen appears, followed by the play-again screen. The player selects to play again and starts the game by pressing the key. Just before they lose, the player flips the pause switch, which holds up the game until it is switched back down, at which point the ball continues downward, the player dies, and the lose screen appears.
 
+
+<img width="391" height="446" alt="breakout" src="https://github.com/user-attachments/assets/0cb03f47-c115-4383-bbb4-af7cfe5c09f0" />
+
+This image shows the starting placement of the paddle, ball, and bricks when the gameplay begins. 
+
 # Play Again Screen
 <img width="300" height="300" alt="PLAY AGAIN?" src="https://github.com/user-attachments/assets/91ddaaa3-4c83-4401-a373-3b38ea8df52f" />
 
